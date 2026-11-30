@@ -1,0 +1,54 @@
+#article-container
+  - let bangumiContent = page.content
+  - let data = site.data.bangumis || {}
+  - let watching = data.watching || []
+  - let wantWatch = data.wantWatch || []
+  - let watched = data.watched || []
+  - 
+    const renderCard = (item) => {
+      // bangumis.json 里的 score 是 10 分制（9.3、9.8…），toStar 期望 5 分制，
+      // 不换算会输出 9 颗星把卡片撑爆
+      const rawScore = parseFloat(item.score)
+      const starHtml = !isNaN(rawScore) && rawScore > 0 ? toStar(rawScore / 2) : ''
+      const href = item.id ? `https://www.bilibili.com/bangumi/media/md${item.id}` : ''
+      const tag = href ? `a href='${href}' target='_blank' rel='noopener'` : 'div'
+      const tip = [item.type, item.area].filter(Boolean).join(' · ') || '番剧'
+      // 哔哩哔哩图床有防盗链：带 Referer 会 403，只能靠 <img referrerpolicy> 去掉来源，
+      // CSS background-image 无法控制 Referer，所以这里用真实的 img 元素铺底
+      const cover = item.cover
+        ? `<img class="collect_cover" src="${item.cover}" alt="${item.title}" referrerpolicy="no-referrer" loading="lazy">`
+        : ''
+      const ep = Number(item.new_ep) > 0 ? `<em class="bangumi_ep">更新至 ${item.new_ep} 话</em>` : ''
+      return `
+        <${tag} title="${item.title}" class="collect_box">
+          ${cover}
+          <div class="collect_top">
+            <i class="fa-solid fa-tv"></i>
+            <span>${tip}</span>
+          </div>
+          <div class="collect_content">
+            <span>${item.title}</span>
+            ${starHtml ? `<div class="bangumi_stars">${starHtml}</div>` : ''}
+            ${ep}
+          </div>
+        </${href ? 'a' : 'div'}>
+      `
+    }
+  if watching.length
+    h2= `在看 (${watching.length})`
+    .collect.bangumi
+      .collect-list
+        != watching.map(renderCard).join('')
+  if wantWatch.length
+    h2= `想看 (${wantWatch.length})`
+    .collect.bangumi
+      .collect-list
+        != wantWatch.map(renderCard).join('')
+  if watched.length
+    h2= `看过 (${watched.length})`
+    .collect.bangumi
+      .collect-list
+        != watched.map(renderCard).join('')
+  if !watching.length && !wantWatch.length && !watched.length
+    p 暂无追番数据。
+  != bangumiContent

@@ -9,6 +9,12 @@ hexo.extend.filter.register('after_render:html', function (locals) {
   const htmlEncode = false
 
   if (post.length > 0 || tag.length > 0 || category.length > 0) {
+    // 统计图功能 - 按需加载：只有真正含统计图的页面才引入 echarts，
+    // 避免每个页面都白下载 256KB（原配置放在 inject.head 里是全站生效的）。
+    const echartsCDN = hexo.config.echarts_cdn || 'https://npm.elemecdn.com/echarts@4.9.0/dist/echarts.min.js'
+    if ($('script[src="' + echartsCDN + '"]').length === 0) {
+      $('head').append('<script src="' + echartsCDN + '"><\/script>')
+    }
     if (post.length > 0 && $('#postsChart').length === 0) {
       if (post.attr('data-encode') === 'true') htmlEncode = true
       post.after(postsChart(post.attr('data-start')))

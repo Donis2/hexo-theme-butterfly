@@ -30,6 +30,16 @@
       padding: 10px 
       color: #fff 
       transition: .5s 
+      // 追番页用真实 img 铺底（绕开 B 站图床防盗链），收藏页仍用 background-image
+      img.collect_cover
+        position: absolute
+        top: 0
+        left: 0
+        width: 100%
+        height: 100%
+        object-fit: cover
+        z-index: 0
+        pointer-events: none
       &::after
         content: ''
         position: absolute
@@ -92,3 +102,37 @@
 a.collect_box{
   border-bottom:none !important
 }
+
+// ---------------------------------------------------------------- 追番页
+// 复用收藏页的 .collect 卡片，只覆盖追番特有的细节：
+// 竖版封面比例 + 星级评分与更新话数不撑破卡片
+.collect.bangumi
+  .collect-list
+    .collect_box
+      aspect-ratio: 220 / 280
+      padding: 0
+      .collect_top
+        padding: 8px 10px
+        font-size: 12px
+        background: linear-gradient(rgba(0,0,0,.55), transparent)
+      .collect_content
+        margin-top: auto
+        padding: 10px
+        background: linear-gradient(transparent, rgba(0,0,0,.75) 40%)
+        span
+          font-size: 15px
+        .bangumi_stars
+          margin-top: 2px
+          font-size: 11px
+          letter-spacing: 1px
+          color: #ffd75e
+          white-space: nowrap
+        .bangumi_ep
+          display: block
+          margin-top: 2px
+          font-size: 11px
+          font-style: normal
+          opacity: .85
+          white-space: nowrap
+          overflow: hidden
+          text-overflow: ellipsis

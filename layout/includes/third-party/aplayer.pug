@@ -1,4 +1,9 @@
 link(rel='stylesheet' href=url_for(theme.asset.aplayer_css) media="print" onload="this.media='all'")
+-
+  const metingApi = config.aplayer && config.aplayer.meting_api
+if metingApi
+  script.
+    var meting_api = '#{metingApi}?server=:server&type=:type&id=:id&r=:r'
 script(src=url_for(theme.asset.aplayer_js))
 script(src=url_for(theme.asset.meting_js))
 if theme.pjax.enable

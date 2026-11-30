@@ -179,6 +179,7 @@ module.exports = {
       enable: true,
       limit: 40,
       color: false,
+      custom_colors: null,
       orderby: 'random',
       order: 1,
       sort_order: null
@@ -250,7 +251,17 @@ module.exports = {
   busuanzi: {
     site_uv: true,
     site_pv: true,
-    page_pv: true
+    page_pv: true,
+    element_id: {
+      site_uv: null,
+      site_pv: null,
+      page_pv: null
+    },
+    element_class: {
+      site_uv: null,
+      site_pv: null,
+      page_pv: null
+    }
   },
   math: {
     use: null,
@@ -283,17 +294,17 @@ module.exports = {
     docsearch: {
       appId: null,
       apiKey: null,
-      indexName: null,
+      indices: null,
       option: null
     }
   },
   share: {
     use: 'sharejs',
     sharejs: {
-      sites: 'facebook,twitter,wechat,weibo,qq'
+      sites: 'facebook,x,wechat,weibo,qq'
     },
     addtoany: {
-      item: 'facebook,twitter,wechat,sina_weibo,facebook_messenger,email,copy_link'
+      item: 'facebook,x,wechat,sina_weibo,facebook_messenger,email,copy_link'
     }
   },
   comments: {
@@ -377,6 +388,7 @@ module.exports = {
     server: null,
     site: null,
     visitor: false,
+    vote: false,
     option: null
   },
   chat: {
@@ -392,6 +404,9 @@ module.exports = {
   },
   crisp: {
     website_id: null
+  },
+  knocket: {
+    identifier: null
   },
   google_tag_manager: {
     tag_id: null,
@@ -522,7 +537,9 @@ module.exports = {
     theme: {
       light: 'default',
       dark: 'dark'
-    }
+    },
+    open_in_new_tab: true,
+    zoom_pan: true
   },
   chartjs: {
     enable: false,
@@ -548,10 +565,6 @@ module.exports = {
   pjax: {
     enable: false,
     exclude: null
-  },
-  aplayerInject: {
-    enable: false,
-    per_page: true
   },
   snackbar: {
     enable: false,
@@ -591,7 +604,7 @@ module.exports = {
   CDN: {
     internal_provider: 'local',
     third_party_provider: 'jsdelivr',
-    version: false,
+    version: true,
     custom_format: null,
     option: null
   }
